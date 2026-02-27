@@ -1,0 +1,27 @@
+{
+  "name": "secure-vault-system",
+  "version": "1.0.0",
+  "description": "Authorization-Governed Vault System for Controlled Asset Withdrawals",
+  "main": "scripts/deploy.js",
+  "scripts": {
+    "deploy": "node scripts/deploy.js",
+    "test": "hardhat test",
+    "compile": "hardhat compile"
+  },
+  "keywords": [
+    "blockchain",
+    "vault",
+    "authorization",
+    "smart-contracts",
+    "ethereum"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0",
+    "hardhat": "^2.18.0",
+    "ethers": "^6.7.0",
+    "chai": "^4.3.7"
+  },
+  "dependencies": {}
+}

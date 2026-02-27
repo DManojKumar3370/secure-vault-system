@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  # Local EVM blockchain node
+  blockchain:
+    image: trufflesuite/ganache:latest
+    container_name: secure-vault-blockchain
+    ports:
+      - "8545:8545"
+    environment:
+      - MNEMONIC=test test test test test test test test test test test junk
+      - NETWORK_ID=31337
+      - ACCOUNTS=20
+      - DETERMINISTIC_ACCOUNTS=true
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8545"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    volumes:
+      - blockchain_data:/data
+    networks:
+      - vault-network
+
+  # Smart contract deployment service
+  deployer:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: secure-vault-deployer
+    depends_on:
+      blockchain:
+        condition: service_healthy
+    environment:
+      - RPC_URL=http://blockchain:8545
+      - PRIVATE_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb476c6b8d6c1f02960247590a6a3
+      - NODE_ENV=production
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - vault-network
+    restart: on-failure
+
+volumes:
+  blockchain_data:
+
+networks:
+  vault-network:
+    driver: bridge
